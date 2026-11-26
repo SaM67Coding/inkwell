@@ -1,0 +1,26 @@
+name: Build unsigned iOS IPA
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx expo install --fix
+      - run: npx expo prebuild -p ios --no-install
+      - run: cd ios && pod install
+      - name: Archive (unsigned)
+        run: |
+          cd ios
+          xcodebuild -workspace Inkwell.xcworkspace -scheme Inkwell -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath $PWD/build/Inkwell.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive
+      - name: Package IPA
+        run: |
+          mkdir -p out/Payload
+          cp -R ios/build/Inkwell.xcarchive/Products/Applications/Inkwell.app out/Payload/
+          cd out && zip -qr Inkwell.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: Inkwell-ipa, path: out/Inkwell.ipa }

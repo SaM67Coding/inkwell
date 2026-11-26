@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Inkwell",
+    "slug": "inkwell",
+    "scheme": "inkwell",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.sam.inkwell",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
+    }
+  }
+}
