@@ -6,9 +6,11 @@
   "dependencies": {
     "expo": "*", "expo-router": "*", "expo-sqlite": "*", "expo-file-system": "*",
     "expo-document-picker": "*", "expo-secure-store": "*", "expo-image": "*", "expo-font": "*",
-    "react": "*", "react-native": "*", "react-native-reanimated": "*",
+    "react": "*", "react-native": "*", "react-native-reanimated": "*", "react-native-worklets": "~0.10.0", "react-native-worklets": "~0.10.0",
     "react-native-gesture-handler": "*", "react-native-safe-area-context": "*", "react-native-screens": "*",
     "@expo-google-fonts/lora": "*", "@expo-google-fonts/nunito": "*"
   },
   "devDependencies": { "typescript": "*", "@types/react": "*" }
 }
+
+
